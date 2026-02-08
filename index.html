@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changeur de couleur</title>
+    <style>
+        /* Style pour le conteneur */
+        .container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* Style pour la boîte de couleur */
+        #color-box {
+            width: 300px;
+            height: 200px;
+            background-color: #3498db; /* Couleur par défaut - bleu */
+            margin: 20px auto;
+            border-radius: 10px;
+        }
+
+        /* Style pour le bouton */
+        #change-color-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #change-color-btn:hover {
+            background-color: #34495e;
+        }
+    </style>
+</head>
+<body>
+    <!-- Conteneur principal -->
+    <div class="container">
+        <!-- Titre -->
+        <h1>Changeur de couleur</h1>
+        
+        <!-- Boîte qui change de couleur -->
+        <div id="color-box"></div>
+        
+        <!-- Bouton pour changer la couleur -->
+        <button id="change-color-btn">Changer de couleur</button>
+    </div>
+
+    <script>
+        // Attendre que le DOM soit chargé
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Sélectionner les éléments
+            const colorBox = document.getElementById('color-box');
+            const changeColorBtn = document.getElementById('change-color-btn');
+            
+            // Fonction pour générer une couleur aléatoire
+            function getRandomColor() {
+                // Générer 3 nombres aléatoires pour R, G, B (0 à 255)
+                const r = Math.floor(Math.random() * 256);
+                const g = Math.floor(Math.random() * 256);
+                const b = Math.floor(Math.random() * 256);
+                
+                // Retourner la couleur au format RGB
+                return `rgb(${r}, ${g}, ${b})`;
+            }
+            
+            // Ajouter l'événement click au bouton
+            changeColorBtn.addEventListener('click', function() {
+                // Générer une nouvelle couleur
+                const newColor = getRandomColor();
+                
+                // Changer la couleur de la boîte
+                colorBox.style.backgroundColor = newColor;
+            });
+        });
+    </script>
+</body>
+</html>
